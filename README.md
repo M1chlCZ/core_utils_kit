@@ -1,8 +1,8 @@
 # core_utils_kit
 
 Small Flutter utilities for secure key-value storage, date and time formatting,
-color generation, URL opening, random strings and app lifecycle hooks. It adds
-no state-management dependency.
+color generation, URL opening, display masking, random strings and app
+lifecycle hooks. It adds no state-management dependency.
 
 ## Features
 
@@ -26,6 +26,7 @@ no state-management dependency.
 | `formatCompactNumber`, `formatPercent` | Compact counts such as `1.2k` and percentages such as `25.6 %`. |
 | `isValidEmail`, `isValidUrl`, `isValidIban`, `isValidE164Phone` | Form validators. |
 | `initialsOf`, `slugify`, `truncateAtWord` | Small text helpers. |
+| `formatIban`, `maskEmail`, `maskPhone` | Display masking for IBANs, email addresses and phone numbers. |
 | `BuildContextX.afterBuild` | Runs a callback after the current build. |
 
 ## Install
@@ -175,6 +176,17 @@ isValidE164Phone('+420601123456'); // true
 initialsOf('Ada Lovelace'); // AL
 slugify('Příliš žluťoučký kůň'); // prilis-zlutoucky-kun
 truncateAtWord('The quick brown fox', 12); // The quick…
+```
+
+### Display masking
+
+The masking helpers are for display and logs. They are not storage formats,
+identifiers or validators, so store and compare the original value:
+
+```dart
+formatIban('CZ6508000000192000145399'); // CZ65 0800 0000 1920 0014 5399
+maskEmail('ada.lovelace@example.com'); // a***@example.com
+maskPhone('+420 601 123 456'); // ***********3*456
 ```
 
 ### After build

@@ -1,3 +1,9 @@
+## [Unreleased]
+
+- Add `formatIban`, `maskEmail`, and `maskPhone` for display masking. They
+  are Unicode-safe and stay display and log helpers, not storage formats or
+  validators.
+
 ## [0.3.0] - 2026-11-18
 
 - Require Flutter 3.47 and Dart 3.13.
