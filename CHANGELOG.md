@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.4.0] - 2026-12-22
 
 - Add `formatIban`, `maskEmail`, and `maskPhone` for display masking. They
   are Unicode-safe and stay display and log helpers, not storage formats or
